@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Everything is a Matrix - A logic-based Unity puzzle game featuring intricate laser mechanics, pressure cubes, and dynamic doors.">
+    <title>Everything is a Matrix</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Matrix<span>.</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#features">Features</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="tagline">Escape the System.</div>
+            <h1 class="glitch-text" data-text="Everything is a Matrix">Everything is a Matrix</h1>
+            <p>A first-person logic puzzle experience built in Unity. Bend lasers, sequence triggers, and hack your way through the simulation.</p>
+            <div class="cta-buttons">
+                <a href="#gallery" class="btn primary">View Gallery</a>
+                <a href="https://github.com/alonl" class="btn secondary" target="_blank">View on GitHub</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Deconstruct the Puzzle</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Everything is a Matrix</strong> challenges players to manipulate a network of light and physics. You are trapped in a simulation built from complex, interlocking puzzle chambers.</p>
+                    <p>To progress, you must direct high-intensity energy beams into receivers, manage physical cubes on pressure plates, and synchronize multiple conditions to unlock the path forward.</p>
+                </div>
+                <div class="stats-card">
+                    <div class="stat">
+                        <span class="stat-num">06</span>
+                        <span class="stat-label">Intricate Levels</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">Unity</span>
+                        <span class="stat-label">C# Engine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Simulation Logs</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/matrix_laser_puzzle_1785935952307.png" alt="Laser puzzle mechanics">
+                    <div class="item-overlay">
+                        <h3>Laser Optics</h3>
+                        <p>Redirect energy beams to power receivers.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/matrix_glass_door_1785935962526.png" alt="Dynamic doors and logic gates">
+                    <div class="item-overlay">
+                        <h3>Logic Gates</h3>
+                        <p>Synchronize conditions to open the path.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/matrix_pressure_cube_1785935970727.png" alt="Physics and pressure plates">
+                    <div class="item-overlay">
+                        <h3>Physics Simulation</h3>
+                        <p>Weigh down pressure plates with cyber-cubes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="feature-cards">
+                <div class="card">
+                    <div class="icon">⚡</div>
+                    <h3>Dynamic Raycasting</h3>
+                    <p>Custom physics-based laser reflection systems using Unity LineRenderers and exact collider detection.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🔓</div>
+                    <h3>Modular Logic</h3>
+                    <p>A highly extensible door controller system requiring complex, multi-conditional boolean states.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">💡</div>
+                    <h3>Immersive Lighting</h3>
+                    <p>High-contrast, emission-based material design giving a premium, futuristic aesthetic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2>Ready to jack in?</h2>
+            <p>Developed by Alon L.</p>
+            <div class="social-links">
+                <a href="#">Resume</a>
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p class="copyright">© 2026 Everything is a Matrix.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 12, 0.95)';
+                nav.style.boxShadow = '0 2px 20px rgba(0, 255, 65, 0.1)';
+            } else {
+                nav.style.background = 'transparent';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
