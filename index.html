@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Everything is a Matrix - A logic-based Unity puzzle game featuring intricate laser mechanics, pressure cubes, and dynamic doors.">
+    <meta name="description" content="Everything is a Matrix - A logic-based Unity puzzle game featuring lasers, physics cubes, and interconnected doors.">
     <title>Everything is a Matrix</title>
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +25,9 @@
     <!-- Hero Section -->
     <header class="hero">
         <div class="hero-content">
-            <div class="tagline">Escape the System.</div>
+            <div class="tagline">A Unity Puzzle Game</div>
             <h1 class="glitch-text" data-text="Everything is a Matrix">Everything is a Matrix</h1>
-            <p>A first-person logic puzzle experience built in Unity. Bend lasers, sequence triggers, and hack your way through the simulation.</p>
+            <p>A 3D logic puzzle game built in Unity. Solve levels by redirecting lasers into receivers, pushing cubes into baskets, and pressing buttons to open doors.</p>
             <div class="cta-buttons">
                 <a href="#gallery" class="btn primary">View Gallery</a>
                 <a href="https://github.com/alonl" class="btn secondary" target="_blank">View on GitHub</a>
@@ -39,20 +39,20 @@
     <!-- About Section -->
     <section id="about" class="about-section">
         <div class="container">
-            <h2 class="section-title">Deconstruct the Puzzle</h2>
+            <h2 class="section-title">About the Game</h2>
             <div class="about-grid">
                 <div class="about-text">
-                    <p><strong>Everything is a Matrix</strong> challenges players to manipulate a network of light and physics. You are trapped in a simulation built from complex, interlocking puzzle chambers.</p>
-                    <p>To progress, you must direct high-intensity energy beams into receivers, manage physical cubes on pressure plates, and synchronize multiple conditions to unlock the path forward.</p>
+                    <p><strong>Everything is a Matrix</strong> is a puzzle game where players interact with lasers, buttons, and physics objects to solve level-based challenges.</p>
+                    <p>To progress through the 6 levels, you must align lasers with receivers, push physics cubes into target baskets, and ensure all required conditions are met to open the exit doors.</p>
                 </div>
                 <div class="stats-card">
                     <div class="stat">
                         <span class="stat-num">06</span>
-                        <span class="stat-label">Intricate Levels</span>
+                        <span class="stat-label">Levels</span>
                     </div>
                     <div class="stat">
                         <span class="stat-num">Unity</span>
-                        <span class="stat-label">C# Engine</span>
+                        <span class="stat-label">Engine</span>
                     </div>
                 </div>
             </div>
@@ -62,27 +62,30 @@
     <!-- Gallery Section -->
     <section id="gallery" class="gallery-section">
         <div class="container">
-            <h2 class="section-title">Simulation Logs</h2>
+            <h2 class="section-title">Gallery</h2>
             <div class="gallery-grid">
                 <div class="gallery-item">
+                    <!-- Replace the src below with your real in-game screenshot -->
                     <img src="assets/images/matrix_laser_puzzle_1785935952307.png" alt="Laser puzzle mechanics">
                     <div class="item-overlay">
-                        <h3>Laser Optics</h3>
-                        <p>Redirect energy beams to power receivers.</p>
+                        <h3>Laser Mechanics</h3>
+                        <p>Redirect lasers to activate receivers.</p>
                     </div>
                 </div>
                 <div class="gallery-item">
+                    <!-- Replace the src below with your real in-game screenshot -->
                     <img src="assets/images/matrix_glass_door_1785935962526.png" alt="Dynamic doors and logic gates">
                     <div class="item-overlay">
-                        <h3>Logic Gates</h3>
-                        <p>Synchronize conditions to open the path.</p>
+                        <h3>Door Logic</h3>
+                        <p>Activate all required elements to open the exit.</p>
                     </div>
                 </div>
                 <div class="gallery-item">
+                    <!-- Replace the src below with your real in-game screenshot -->
                     <img src="assets/images/matrix_pressure_cube_1785935970727.png" alt="Physics and pressure plates">
                     <div class="item-overlay">
-                        <h3>Physics Simulation</h3>
-                        <p>Weigh down pressure plates with cyber-cubes.</p>
+                        <h3>Physics Puzzles</h3>
+                        <p>Push cubes into target baskets.</p>
                     </div>
                 </div>
             </div>
@@ -95,18 +98,18 @@
             <div class="feature-cards">
                 <div class="card">
                     <div class="icon">⚡</div>
-                    <h3>Dynamic Raycasting</h3>
-                    <p>Custom physics-based laser reflection systems using Unity LineRenderers and exact collider detection.</p>
+                    <h3>Laser Raycasting</h3>
+                    <p>Laser beams that interact with the environment and activate receivers using Physics.Raycast.</p>
                 </div>
                 <div class="card">
                     <div class="icon">🔓</div>
-                    <h3>Modular Logic</h3>
-                    <p>A highly extensible door controller system requiring complex, multi-conditional boolean states.</p>
+                    <h3>Component-Based Logic</h3>
+                    <p>Doors that check for multiple active triggers like lasers, buttons, and baskets before opening.</p>
                 </div>
                 <div class="card">
                     <div class="icon">💡</div>
-                    <h3>Immersive Lighting</h3>
-                    <p>High-contrast, emission-based material design giving a premium, futuristic aesthetic.</p>
+                    <h3>Clean Aesthetics</h3>
+                    <p>Simple, visually clear levels utilizing Unity's material and lighting systems.</p>
                 </div>
             </div>
         </div>
@@ -115,7 +118,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <h2>Ready to jack in?</h2>
+            <h2>Check out the code</h2>
             <p>Developed by Alon L.</p>
             <div class="social-links">
                 <a href="#">Resume</a>
