@@ -14,7 +14,7 @@
 <body>
     <!-- Navbar -->
     <nav class="navbar">
-        <div class="logo">Matrix<span>.</span></div>
+        <div class="logo">Everything is a Matrix</div>
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#gallery">Gallery</a>
@@ -30,7 +30,6 @@
             <p>A 3D logic puzzle game built in Unity. Solve levels by redirecting lasers into receivers, pushing cubes into baskets, and pressing buttons to open doors.</p>
             <div class="cta-buttons">
                 <a href="#gallery" class="btn primary">View Gallery</a>
-                <a href="https://github.com/Alonlevy01" class="btn secondary" target="_blank">View on GitHub</a>
             </div>
         </div>
         <div class="hero-overlay"></div>
@@ -124,10 +123,8 @@
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <h2>Check out the code</h2>
-            <p>Developed by Alon L.</p>
-            <div class="social-links">
+        <div class="container" style="text-align: center;">
+            <div class="social-links" style="justify-content: center; margin-bottom: 1rem;">
                 <a href="https://github.com/Alonlevy01" target="_blank">GitHub</a>
                 <a href="https://www.linkedin.com/in/alon-levy-289b2b3a1/" target="_blank">LinkedIn</a>
             </div>
@@ -153,7 +150,7 @@
         });
 
         // 3D Model Viewer Setup
-        function initViewer(containerId, modelPath) {
+        function initViewer(containerId, modelPath, emissiveColor) {
             const container = document.getElementById(containerId);
             if (!container) return;
             
@@ -174,7 +171,7 @@
             const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
             scene.add(ambientLight);
             
-            const directionalLight = new THREE.DirectionalLight(0x00ff41, 1);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
             directionalLight.position.set(5, 10, 7.5);
             scene.add(directionalLight);
 
@@ -194,12 +191,12 @@
                 object.traverse((child) => {
                     if (child.isMesh) {
                         child.material = new THREE.MeshStandardMaterial({
-                            color: 0x222222,
-                            emissive: 0x00ff41,
-                            emissiveIntensity: 0.2,
+                            color: 0x333333,
+                            emissive: emissiveColor,
+                            emissiveIntensity: 0.3,
                             wireframe: false,
-                            roughness: 0.8,
-                            metalness: 0.2
+                            roughness: 0.5,
+                            metalness: 0.8
                         });
                     }
                 });
@@ -224,9 +221,9 @@
             });
         }
 
-        initViewer('model-gun', 'assets/models/gun_laser_tool_hd.fbx');
-        initViewer('model-emitter', 'assets/models/Satelite_Laser.fbx');
-        initViewer('model-receiver', 'assets/models/LaserReciever.fbx');
+        initViewer('model-gun', 'assets/models/gun_laser_tool_hd.fbx', 0x00ff41); // Green
+        initViewer('model-emitter', 'assets/models/Satelite_Laser.fbx', 0x0088ff); // Blue
+        initViewer('model-receiver', 'assets/models/LaserReciever.fbx', 0xff3366); // Red
     </script>
 </body>
 </html>
