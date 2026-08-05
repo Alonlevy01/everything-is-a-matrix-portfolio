@@ -18,8 +18,9 @@
         <div class="logo">Everything is a Matrix</div>
         <div class="nav-links">
             <a href="#about">About</a>
+            <a href="#demo">Demo</a>
             <a href="#gallery">Gallery</a>
-            <a href="#features">Features</a>
+            <a href="#models">Models</a>
         </div>
     </nav>
 
@@ -28,9 +29,11 @@
         <div class="hero-content">
             <div class="tagline">A Unity Puzzle Game</div>
             <h1 class="glitch-text" data-text="Everything is a Matrix">Everything is a Matrix</h1>
-            <p>A 3D logic puzzle game built in Unity. Solve levels by redirecting lasers into receivers, pushing cubes into baskets, and pressing buttons to open doors.</p>
-            <div class="cta-buttons">
+            <div class="cta-buttons" style="flex-wrap: wrap;">
+                <a href="#about" class="btn primary">About the Game</a>
+                <a href="#demo" class="btn primary">Play Demo</a>
                 <a href="#gallery" class="btn primary">View Gallery</a>
+                <a href="#models" class="btn primary">View 3D Models</a>
             </div>
         </div>
         <div class="hero-overlay"></div>
@@ -41,9 +44,20 @@
         <div class="container">
             <h2 class="section-title">About the Game</h2>
             <div class="about-content">
-                <p><strong>Everything is a Matrix</strong> is a puzzle game where players interact with lasers, buttons, and physics objects to solve level-based challenges.</p>
-                <p>To progress, you must align lasers with receivers, push physics cubes into target baskets, and ensure all required conditions are met to open the exit doors.</p>
+                <p>A 3D logic puzzle game built in Unity. Solve levels by using your guns's abilities. scale, rotate and reset objects to reach the gate at the end of each level.</p>
             </div>
+        </div>
+    </section>
+
+    <!-- Playable Demo Section -->
+    <section id="demo" class="demo-section" style="padding: 6rem 0; background-color: var(--bg-card); text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Play the Game</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Experience Level 4 directly in your browser. (Desktop recommended)</p>
+            <div class="game-container" style="position: relative; max-width: 1200px; margin: 0 auto; border: 1px solid rgba(0, 255, 65, 0.2); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #000;">
+                <iframe id="game-iframe" src="assets/game-build/index.html" width="1200" height="750" style="border: none; max-width: 100%; display: block;" allow="fullscreen"></iframe>
+            </div>
+            <button onclick="document.getElementById('game-iframe').requestFullscreen()" class="btn secondary" style="margin-top: 1.5rem;">Enter Fullscreen</button>
         </div>
     </section>
 
@@ -94,29 +108,6 @@
                 </div>
                 <div class="model-container" id="model-receiver">
                     <div class="model-overlay">Laser Receiver</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="features-section">
-        <div class="container">
-            <div class="feature-cards">
-                <div class="card">
-                    <div class="icon">⚡</div>
-                    <h3>Laser Raycasting</h3>
-                    <p>Laser beams that interact with the environment and activate receivers using Physics.Raycast.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">🔓</div>
-                    <h3>Component-Based Logic</h3>
-                    <p>Doors that check for multiple active triggers like lasers, buttons, and baskets before opening.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">💡</div>
-                    <h3>Clean Aesthetics</h3>
-                    <p>Simple, visually clear levels utilizing Unity's material and lighting systems.</p>
                 </div>
             </div>
         </div>
