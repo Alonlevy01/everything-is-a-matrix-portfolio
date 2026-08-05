@@ -40,21 +40,9 @@
     <section id="about" class="about-section">
         <div class="container">
             <h2 class="section-title">About the Game</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p><strong>Everything is a Matrix</strong> is a puzzle game where players interact with lasers, buttons, and physics objects to solve level-based challenges.</p>
-                    <p>To progress through the 6 levels, you must align lasers with receivers, push physics cubes into target baskets, and ensure all required conditions are met to open the exit doors.</p>
-                </div>
-                <div class="stats-card">
-                    <div class="stat">
-                        <span class="stat-num">06</span>
-                        <span class="stat-label">Levels</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-num">Unity</span>
-                        <span class="stat-label">Engine</span>
-                    </div>
-                </div>
+            <div class="about-content">
+                <p><strong>Everything is a Matrix</strong> is a puzzle game where players interact with lasers, buttons, and physics objects to solve level-based challenges.</p>
+                <p>To progress, you must align lasers with receivers, push physics cubes into target baskets, and ensure all required conditions are met to open the exit doors.</p>
             </div>
         </div>
     </section>
@@ -92,6 +80,22 @@
         </div>
     </section>
 
+    <!-- Models Section -->
+    <section id="models" class="models-section">
+        <div class="container">
+            <h2 class="section-title">Original 3D Prefabs</h2>
+            <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">Interactive 3D models created in Blender for the game.</p>
+            <div class="models-grid">
+                <div class="model-container" id="model-receiver">
+                    <div class="model-overlay">Laser Receiver</div>
+                </div>
+                <div class="model-container" id="model-glassbox">
+                    <div class="model-overlay">Glass Door</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Features Section -->
     <section id="features" class="features-section">
         <div class="container">
@@ -121,14 +125,17 @@
             <h2>Check out the code</h2>
             <p>Developed by Alon L.</p>
             <div class="social-links">
-                <a href="#">Resume</a>
-                <a href="#">GitHub</a>
-                <a href="#">LinkedIn</a>
+                <a href="https://github.com/alonl" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/alon-levy-289b2b3a1/" target="_blank">LinkedIn</a>
             </div>
             <p class="copyright">© 2026 Everything is a Matrix.</p>
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.0/umd/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script>
         // Simple scroll animation for navbar
         window.addEventListener('scroll', () => {
@@ -141,6 +148,81 @@
                 nav.style.boxShadow = 'none';
             }
         });
+
+        // 3D Model Viewer Setup
+        function initViewer(containerId, modelPath) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 2.0;
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0x00ff41, 1);
+            directionalLight.position.set(5, 10, 7.5);
+            scene.add(directionalLight);
+
+            const loader = new THREE.FBXLoader();
+            loader.load(modelPath, (object) => {
+                // Center and scale the object
+                const box = new THREE.Box3().setFromObject(object);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 5 / maxDim;
+                object.scale.set(scale, scale, scale);
+                
+                object.position.sub(center.multiplyScalar(scale));
+                
+                // Add matrix glow material
+                object.traverse((child) => {
+                    if (child.isMesh) {
+                        child.material = new THREE.MeshStandardMaterial({
+                            color: 0x222222,
+                            emissive: 0x00ff41,
+                            emissiveIntensity: 0.2,
+                            wireframe: false,
+                            roughness: 0.8,
+                            metalness: 0.2
+                        });
+                    }
+                });
+                
+                scene.add(object);
+            });
+
+            camera.position.z = 8;
+            camera.position.y = 2;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        initViewer('model-receiver', 'assets/models/LaserReciever.fbx');
+        initViewer('model-glassbox', 'assets/models/Glassbox.fbx');
     </script>
 </body>
 </html>
