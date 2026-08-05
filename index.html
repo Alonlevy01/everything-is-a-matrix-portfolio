@@ -54,7 +54,17 @@
     <section id="demo" class="demo-section" style="padding: 6rem 0; background-color: var(--bg-card); text-align: center;">
         <div class="container">
             <h2 class="section-title">Play the Game</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Experience Level 4 directly in your browser. (Desktop recommended)</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Experience Level 4 directly in your browser. (Desktop recommended)</p>
+            
+            <!-- Controls Guide -->
+            <div class="controls-guide" style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; color: var(--text-main); font-size: 0.95rem; background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); max-width: 800px; margin-left: auto; margin-right: auto;">
+                <div><span style="color: var(--accent); font-weight: bold; font-family: var(--font-display);">WASD</span> Move</div>
+                <div><span style="color: var(--accent); font-weight: bold; font-family: var(--font-display);">Left Click</span> Shoot/Interact</div>
+                <div><span style="color: var(--accent); font-weight: bold; font-family: var(--font-display);">Right Click</span> Rotate/Alt Action</div>
+                <div><span style="color: var(--accent); font-weight: bold; font-family: var(--font-display);">Scroll</span> Switch Gun Ability</div>
+                <div><span style="color: var(--accent); font-weight: bold; font-family: var(--font-display);">ESC</span> Exit Game</div>
+            </div>
+
             <div class="game-container" style="position: relative; max-width: 1200px; margin: 0 auto; border: 1px solid rgba(0, 255, 65, 0.2); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #000;">
                 <iframe id="game-iframe" src="assets/game-build/index.html" width="1200" height="750" style="border: none; max-width: 100%; display: block;" allow="fullscreen"></iframe>
             </div>
