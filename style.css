@@ -242,8 +242,8 @@ a {
 
 .models-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
 }
 
 .model-container {

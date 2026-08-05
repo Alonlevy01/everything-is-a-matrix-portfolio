@@ -30,7 +30,7 @@
             <p>A 3D logic puzzle game built in Unity. Solve levels by redirecting lasers into receivers, pushing cubes into baskets, and pressing buttons to open doors.</p>
             <div class="cta-buttons">
                 <a href="#gallery" class="btn primary">View Gallery</a>
-                <a href="https://github.com/alonl" class="btn secondary" target="_blank">View on GitHub</a>
+                <a href="https://github.com/Alonlevy01" class="btn secondary" target="_blank">View on GitHub</a>
             </div>
         </div>
         <div class="hero-overlay"></div>
@@ -86,11 +86,14 @@
             <h2 class="section-title">Original 3D Prefabs</h2>
             <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">Interactive 3D models created in Blender for the game.</p>
             <div class="models-grid">
+                <div class="model-container" id="model-gun">
+                    <div class="model-overlay">Laser Gun</div>
+                </div>
+                <div class="model-container" id="model-emitter">
+                    <div class="model-overlay">Laser Emitter</div>
+                </div>
                 <div class="model-container" id="model-receiver">
                     <div class="model-overlay">Laser Receiver</div>
-                </div>
-                <div class="model-container" id="model-glassbox">
-                    <div class="model-overlay">Glass Door</div>
                 </div>
             </div>
         </div>
@@ -125,7 +128,7 @@
             <h2>Check out the code</h2>
             <p>Developed by Alon L.</p>
             <div class="social-links">
-                <a href="https://github.com/alonl" target="_blank">GitHub</a>
+                <a href="https://github.com/Alonlevy01" target="_blank">GitHub</a>
                 <a href="https://www.linkedin.com/in/alon-levy-289b2b3a1/" target="_blank">LinkedIn</a>
             </div>
             <p class="copyright">© 2026 Everything is a Matrix.</p>
@@ -221,8 +224,9 @@
             });
         }
 
+        initViewer('model-gun', 'assets/models/gun_laser_tool_hd.fbx');
+        initViewer('model-emitter', 'assets/models/Satelite_Laser.fbx');
         initViewer('model-receiver', 'assets/models/LaserReciever.fbx');
-        initViewer('model-glassbox', 'assets/models/Glassbox.fbx');
     </script>
 </body>
 </html>
